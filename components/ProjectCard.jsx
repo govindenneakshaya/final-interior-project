@@ -49,7 +49,7 @@ export default function ProjectCard({ project }) {
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden" style={{ transform: "translateZ(30px)" }}>
           <Image
-            src={project.image}
+            src={project.image || "/assets/hero_bg.png"}
             alt={project.title}
             fill
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

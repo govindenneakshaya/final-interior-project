@@ -20,21 +20,21 @@ const MOCK_PROJECTS = [
     title: "Serene Minimalist Bedroom",
     category: "Apartments",
     description: "Cozy, earthy tones creating the perfect personal sanctuary.",
-    image: "/assets/modern_bedroom.png",
+    image: "/assets/homely-bedroom.jpeg",
   },
   {
     id: 3,
     title: "Azure Marina Villa",
     category: "Villas",
     description: "Double height ceiling with sweeping glass windows and sophisticated decor.",
-    image: "/assets/modern_villa.png",
+    image: "/assets/luxury-villa.jpeg",
   },
   {
     id: 4,
     title: "The Luxe Brew",
     category: "Cafes",
     description: "An elegant cafe setting with warm ambient lighting and gold details.",
-    image: "/assets/luxury_cafe.png",
+    image: "/assets/luxury-kitchen.jpeg",
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ const MOCK_PROJECTS = [
     title: "Healing Spaces",
     category: "Hospitals",
     description: "A calming, modern healthcare environment designed for wellness and comfort.",
-    image: "/assets/living_room.png",
+    image: "/assets/premium-house.jpeg",
   }
 ];
 

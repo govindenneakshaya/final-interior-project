@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 export async function POST(req) {
   try {
@@ -32,16 +35,31 @@ export async function POST(req) {
       }),
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error?.message || "Error fetching from Groq");
+    const text = await response.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      data = { raw: text };
     }
 
-    return NextResponse.json({
-      role: "assistant",
-      content: data.choices[0].message.content,
-    });
+    if (!response.ok) {
+      console.error("Groq API responded with non-OK status", {
+        status: response.status,
+        statusText: response.statusText,
+        body: data,
+      });
+      throw new Error(data.error?.message || `Error fetching from Groq (status ${response.status})`);
+    }
+
+    const content = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text ?? data?.result ?? data?.raw ?? null;
+
+    if (!content) {
+      console.error("Groq returned unexpected response shape", { body: data });
+      throw new Error("Unexpected response from Groq");
+    }
+
+    return NextResponse.json({ role: "assistant", content });
   } catch (error) {
     console.error("Chat API error:", error);
     return NextResponse.json(

@@ -149,21 +149,21 @@ export default function Home() {
                 title: "Spatial Planning & Architecture",
                 category: "Philosophy",
                 description: "Crafting environments that aren't just seen, but deeply felt, with a collaborative process.",
-                image: "/assets/modern_bedroom.png",
+                image: "/assets/homely-bedroom.jpeg",
               },
               {
                 id: 3,
                 title: "Custom Lighting Design",
                 category: "Philosophy",
                 description: "Illuminating spaces with a perfect balance of ambient and task lighting to create mood.",
-                image: "/assets/modern_villa.png",
+                image: "/assets/luxury-villa.jpeg",
               },
               {
                 id: 4,
                 title: "Material & Texture Curation",
                 category: "Philosophy",
                 description: "Selecting premium materials that age gracefully and add tactile richness to your space.",
-                image: "/assets/luxury_cafe.png",
+                image: "/assets/premium-house.jpeg",
               }
             ]} 
           />
