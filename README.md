@@ -2,6 +2,18 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+1. Configure environment variables:
+
+```bash
+cp .env.example .env.local
+```
+
+Then set your key in `.env.local`:
+
+```env
+XAI_API_KEY=your_xai_api_key_here
+```
+
 First, run the development server:
 
 ```bash
@@ -17,6 +29,15 @@ bun dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+
+## Chatbot (Grok / xAI)
+
+- Backend route: `app/api/chat/route.js`
+- API endpoint default: `https://api.x.ai/v1/chat/completions`
+- Required env var: `XAI_API_KEY`
+- Optional env vars:
+  - `XAI_MODEL` (default: `grok-4-latest`)
+  - `XAI_API_URL` (override endpoint if needed)
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
