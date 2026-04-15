@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-const XAI_API_URL = process.env.XAI_API_URL || "https://api.x.ai/v1/chat/completions";
-const XAI_MODEL = process.env.XAI_MODEL || "grok-4-latest";
+const GROQ_API_URL = process.env.GROQ_API_URL || "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
 
 export async function POST(req) {
   try {
@@ -14,11 +14,11 @@ export async function POST(req) {
       );
     }
 
-    const xaiApiKey = process.env.XAI_API_KEY;
+    const groqApiKey = process.env.GROQ_API_KEY;
 
-    if (!xaiApiKey) {
+    if (!groqApiKey) {
       return NextResponse.json(
-        { error: "xAI API key not configured. Add XAI_API_KEY to your .env.local" },
+        { error: "Groq API key not configured. Add GROQ_API_KEY to your .env.local" },
         { status: 500 }
       );
     }
@@ -28,14 +28,14 @@ export async function POST(req) {
       content: "You are a friendly, expert interior design consultant working for Weaverbird Interior Studio. Keep answers concise, helpful, and naturally conversational. Assist users with pricing queries, design suggestions, and direct them to book a consultation via the website form if they want personalized service. Emphasize luxury, elegance, and minimalist design in your tone and suggestions.",
     };
 
-    const response = await fetch(XAI_API_URL, {
+    const response = await fetch(GROQ_API_URL, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${xaiApiKey}`,
+        "Authorization": `Bearer ${groqApiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: XAI_MODEL,
+        model: GROQ_MODEL,
         messages: [systemPrompt, ...messages],
         temperature: 0.7,
         max_tokens: 500,
@@ -51,19 +51,19 @@ export async function POST(req) {
     }
 
     if (!response.ok) {
-      console.error("xAI API responded with non-OK status", {
+      console.error("Groq API responded with non-OK status", {
         status: response.status,
         statusText: response.statusText,
         body: data,
       });
-      throw new Error(data.error?.message || `Error fetching from xAI (status ${response.status})`);
+      throw new Error(data.error?.message || `Error fetching from Groq (status ${response.status})`);
     }
 
     const content = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text ?? data?.result ?? data?.raw ?? null;
 
     if (!content) {
-      console.error("xAI returned unexpected response shape", { body: data });
-      throw new Error("Unexpected response from xAI");
+      console.error("Groq returned unexpected response shape", { body: data });
+      throw new Error("Unexpected response from Groq");
     }
 
     return NextResponse.json({ role: "assistant", content });
