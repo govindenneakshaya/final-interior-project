@@ -1,0 +1,52 @@
+import { NextResponse } from "next/server";
+
+export async function POST(req) {
+  try {
+    const { messages } = await req.json();
+
+    const groqApiKey = process.env.GROQ_API_KEY;
+
+    if (!groqApiKey) {
+      return NextResponse.json(
+        { error: "Groq API key not configured. Add GROQ_API_KEY to your .env.local" },
+        { status: 500 }
+      );
+    }
+
+    const systemPrompt = {
+      role: "system",
+      content: "You are a friendly, expert interior design consultant working for Weaverbird Interior Studio. Keep answers concise, helpful, and naturally conversational. Assist users with pricing queries, design suggestions, and direct them to book a consultation via the website form if they want personalized service. Emphasize luxury, elegance, and minimalist design in your tone and suggestions.",
+    };
+
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${groqApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "llama3-8b-8192", // Groq typically has this or llama3-70b-8192 available
+        messages: [systemPrompt, ...messages],
+        temperature: 0.7,
+        max_tokens: 500,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Error fetching from Groq");
+    }
+
+    return NextResponse.json({
+      role: "assistant",
+      content: data.choices[0].message.content,
+    });
+  } catch (error) {
+    console.error("Chat API error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch response." },
+      { status: 500 }
+    );
+  }
+}
